@@ -26,13 +26,13 @@ const (
 )
 
 // Scheduling class information
-type rtp struct {
+type Rtp struct {
 	Type uint16 // scheduling class
 	Prio uint16
 }
 
 // errors: EFAULT EINVAL EPERM ESRCH
-func rtprioSet(pid int, rtp *rtp) error {
+func RtprioSet(pid int, rtp *Rtp) error {
 	_, _, errno := unix.Syscall(
 		unix.SYS_RTPRIO,
 		uintptr(RTP_SET),
@@ -46,7 +46,7 @@ func rtprioSet(pid int, rtp *rtp) error {
 }
 
 // errors: EFAULT EINVAL EPERM ESRCH
-func rtprioLookup(pid int, rtp *rtp) error {
+func RtprioLookup(pid int, rtp *Rtp) error {
 	_, _, errno := unix.Syscall(
 		unix.SYS_RTPRIO,
 		uintptr(RTP_LOOKUP),
@@ -59,10 +59,10 @@ func rtprioLookup(pid int, rtp *rtp) error {
 	)
 }
 
-func rtprioSetRTForCaller() error {
-	return rtprioSet(
+func RtprioSetRTForCaller() error {
+	return RtprioSet(
 		0,
-		&rtp{
+		&Rtp{
 			Type: RTP_PRIO_REALTIME,
 			Prio: 0,
 		},
